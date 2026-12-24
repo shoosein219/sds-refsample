@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SDS intake micro-module</title>
+<meta name="description" content="A five-minute interactive module on checking a safety data sheet and choosing the right label. Portfolio sample by Shabana Hoosein.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151313);--ink:light-dark(#171414,#f4efee);--soft:light-dark(#f3efee,#221e1e);--line:light-dark(#8b8280,#8f8583);--red:light-dark(#c8102e,#a80d26);--mark:light-dark(#b00d27,#ff8a96);--ok:light-dark(#0b5d57,#6fd3ca)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2{line-height:1.08;margin:0 0 16px;font-weight:700;text-wrap:balance}h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:19px;margin:0 0 6px}
+p{max-width:66ch;margin:0 0 14px}.soft{background:var(--soft)}
+button{font:inherit;color:inherit;min-height:44px;cursor:pointer;border-radius:4px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn{background:var(--bg);border:1.5px solid var(--line);padding:8px 16px;font-weight:600;text-align:left}.btn:hover:not(:disabled){border-color:var(--ink)}
+.btn.good{background:var(--ok);color:var(--bg);border-color:var(--ok)}.btn.bad{border-color:var(--mark);color:var(--mark);text-decoration:line-through}.btn:disabled{cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.fb{min-height:1.6em;margin:8px 0 0}.fb b{color:var(--ok)}.fb.no b{color:var(--mark)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--red);color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero ul{margin:0 0 18px;padding-left:20px}.hero li{margin:5px 0}
+.sheet{background:#fff;color:#171414;padding:20px;box-shadow:10px 12px 0 #7d0a1c;border-radius:2px}
+.top{display:flex;gap:14px;align-items:center;border-bottom:2px solid #171414;padding-bottom:12px;margin-bottom:4px}.top svg{width:50px;flex:none}.top strong{font-size:20px;line-height:1.15;display:block}.top span{font-size:14px}
+.sheet button{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:10px;width:100%;background:none;border:0;border-bottom:1px solid #c9c2c0;border-radius:0;padding:9px 6px;text-align:left;font-size:15px;line-height:1.35}
+.sheet button:hover{background:#f6eeee}.sheet button b{font-weight:600}.sheet :focus-visible{outline-color:#171414}
+.sheet .hit{background:#ffe3e6;box-shadow:inset 0 0 0 2px #c8102e}.sheet .fine{background:#e6f3f1}
+.note{font-size:14px;margin:12px 0 0}#f0{color:#fff;font-weight:500;min-height:4.8em}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="in"><div>
+<h1>Can you trust this safety data sheet?</h1>
+<p>A reference sample needs a label. The label draft is created automatically from the safety data sheet (SDS), so you check the SDS first. By the end of these five minutes you can:</p>
+<ul><li>spot what to fix in an SDS</li><li>find the component that matters, however small</li><li>choose the right label text</li></ul>
+<p><b>Start here: three things on this sheet are wrong. Select them.</b></p>
+<p id="f0" aria-live="polite">0 of 3 found.</p></div>
+<div><div class="sheet" id="sheet"><div class="top"><svg viewBox="0 0 60 72" role="img" aria-label="Capped sample tube"><rect x="17" y="3" width="26" height="15" rx="2" fill="#c8102e"/><path d="M23 4v13M30 4v13M37 4v13" stroke="#8e0b20" stroke-width="2"/><path d="M20 18h20v38a10 10 0 0 1-20 0z" fill="#fff" stroke="#171414" stroke-width="2"/><path d="M21.500 36h17v20a8.500 8.500 0 0 1-17 0z" fill="#c9e3ea"/><rect x="21" y="24" width="18" height="9" fill="#171414"/></svg><div><strong>Safety data sheet</strong><span>Reference Sample, ready to use</span></div></div><div id="rows"></div></div>
+<p class="note">Fictional product and company.</p></div></div></header>
+
+<main>
+<section class="band soft"><div class="in"><h2>A mistake in the SDS ends up on the label</h2>
+<p>Each step uses the one before it. The working instructions are your reference. If they are unclear, ask their author.</p>
+<ol class="steps" style="margin-bottom:0"><li><b>Get a document number</b>Request it before you finalise the SDS intake document.</li><li><b>Finalise the SDS</b>Check every detail against the working instructions.</li><li><b>Create the label draft</b>Automation takes the details from the SDS.</li><li><b>Check the label draft</b>Make sure it carries the right hazard text.</li></ol></div></section>
+<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}tr.on td{font-weight:700;color:var(--mark)}caption{text-align:left;font-weight:600;padding-bottom:8px}</style>
+<section class="band"><div class="in two"><div>
+<h2>The smallest ingredient can matter most</h2>
+<p>You have corrected the sheet. Section 3 lists what is in the product. For each component, record the name, CAS number and concentration.</p>
+<p>Then look at Section 8. It shows which components have a workplace exposure limit: the highest level allowed in the air people breathe at work.</p>
+<p>Section 2 says this product is not classified as hazardous.</p></div>
+<div><table><caption>Sections 3 and 8, side by side</caption><thead><tr><th>Component</th><th>CAS number</th><th>Conc.</th><th>EU limit</th></tr></thead><tbody>
+<tr><td>Sucrose</td><td>57-50-1</td><td>5 %</td><td>None</td></tr><tr><td>Sodium azide</td><td>26628-22-8</td><td>0.02 %</td><td>0.1 mg/m³</td></tr><tr><td>Heavy water (D₂O)</td><td>7789-20-0</td><td>94.98 %</td><td>None</td></tr></tbody></table>
+<p style="margin-top:18px"><b>Which component decides what the label must say?</b></p><div class="row" id="pick"></div><p class="fb" id="f1" aria-live="polite"></p></div></div></section>
+
+<style>.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px;margin:22px 0 34px;padding:0;list-style:none}.steps li{background:var(--ink);color:var(--bg);padding:18px}.steps b{display:block;font-size:18px;line-height:1.25;margin-bottom:8px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 28px;padding:18px 0;border-top:1px solid var(--line)}.case .row{margin:0 0 4px}.case p{margin:0}@media(max-width:680px){.case{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band soft"><div class="in"><h2>Three questions choose the label</h2>
+<p>Ask them in order and stop at the first yes. If every answer is no, use the standard label.</p>
+<ol class="steps"><li><b>Is an ingredient or concentration missing?</b>Yes: fix the SDS first, using the working instructions.</li><li><b>Does Section 2 classify the product as hazardous?</b>Yes: use the full hazard label, with symbols and warnings.</li><li><b>Does any component have an EU workplace limit?</b>Yes: add “Safety data sheet available on request” (EUH210).</li></ol>
+<h3>Choose a label for these five products</h3><div id="cases"></div></div></section>
+
+<style>.q{border:0;padding:0;margin:0 0 30px}.q legend{font-weight:600;font-size:18px;padding:0;margin-bottom:10px;max-width:60ch}.q .btn{display:block;width:100%;max-width:640px;margin:0 0 8px;font-weight:500}
+#res{background:var(--red);color:#fff;padding:22px;font-size:20px;font-weight:600;margin:0 0 14px;max-width:640px}</style>
+<section class="band"><div class="in"><h2>Check what you learned</h2><p>Five questions. You need four correct to pass. Your first answer counts.</p><div id="quiz"></div>
+<div id="res" aria-live="polite">0 of 5 answered</div><button class="btn" id="again">Start the module again</button></div></section>
+
+<style>.aid{background:var(--ink);color:var(--bg)}.aid ol{margin:0;padding-left:22px;font-size:18px}.aid li{margin:9px 0;padding-left:6px}.aid a{color:inherit}.aid small{font-size:14px;line-height:1.5;display:block;max-width:75ch}</style>
+<section class="band aid"><div class="in two"><div><h2>Keep this at your desk</h2><ol><li>Get a document number before you finalise the SDS.</li><li>Match the article number to the working instructions.</li><li>Finalise the SDS before the label draft is created.</li><li>Check that every component has a concentration.</li><li>Read Section 2: is the product classified?</li><li>Read Section 8: does any component have an EU limit?</li><li>Check again whenever the recipe changes.</li></ol></div>
+<div><h3>About this sample</h3><p>Portfolio sample by Shabana Hoosein. For product, quality and labelling staff who are not regulatory specialists.</p>
+<small>The product, company and figures are invented for training. No employer documents were used. The three questions are a simple first check for products sold to professional users, not a legal assessment. Other ingredients, such as sensitisers, can also call for the EUH210 line.<br><br>Based on <a href="https://eur-lex.europa.eu/eli/reg/2020/878/oj/eng">Regulation (EU) 2020/878</a>, <a href="https://legislation.gov.uk/eur/2008/1272/annex/II/division/2/division/2.10">CLP Annex II, section 2.10</a> and the <a href="https://echa.europa.eu/ro/indicative-oelvs-directive-2000-39/-/legislationlist/substance/external/100.043.487">EU exposure limit for sodium azide</a>.</small></div></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+const rows=[["Article no.","RS-2014 (the working instructions say RS-2041)",1,"The wrong number would be copied onto the label, so customers could get safety information for a different product."],["Company","Example Diagnostics Ltd, address and emergency number given",0,"This is fine. Company details and an emergency number belong in Section 1."],["Revision date","2 December 2026, under Regulation (EU) 2020/878",0,"This is fine. It cites the current SDS format."],["Document no.","Not assigned yet",1,"The SDS intake document can't be finalised without a document number, so request one early."],["Sections","1 to 16",0,"This is fine. An SDS needs all 16 sections."],["Section 3","Sucrose 5 %, sodium azide (no figure), D₂O",1,"Sodium azide has no concentration, so nobody can check the classification."]];
+const picks=[["Sucrose",0,"It is the largest ingredient after D₂O, but it has no EU workplace limit and isn't hazardous here."],["Sodium azide",1,"It is toxic on its own and has an EU workplace limit. That limit counts at any concentration, even 0.02 %."],["Heavy water (D₂O)",0,"It makes up most of the product, but it carries no hazard."]];
+const R=["Fix the SDS first","Full hazard label","“SDS on request” line","Standard label"];
+const cases=[["Reference sample","Sucrose 5 %, sodium azide 0.02 %. Section 2: not classified.",2,"The product isn't classified, but sodium azide has an EU workplace limit."],["Control sample","Sucrose 5 %, “preservative”. Section 2: not classified.",0,"The preservative has no name or concentration, so you can't answer the other questions. Look in the working instructions, and ask their author if they are unclear."],["Azide stock solution","Sodium azide 10 %. Section 2: toxic.",1,"Same ingredient, much higher concentration. The product itself is now hazardous."],["Sugar solution","Sucrose 5 % in water. Section 2: not classified. No EU limits.",3,"All three answers are no."],["Cleaning solution","Potassium hydroxide 10 %. Section 2: corrosive.",1,"Section 2 classifies the product, so you stop at the second question."]];
+const quiz=[["An SDS names a preservative but gives no concentration. What do you do?",["Assume it is too low to matter","Check the working instructions, and ask their author if unclear","Copy the figure from a similar product"],1,"Without the figure, nobody can confirm the classification or the label."],["Where do you look to see if the whole product is classified as hazardous?",["Section 2","Section 9","Section 14"],0,"Section 2 covers hazards identification for the product as supplied."],["A sample contains 0.02 % sodium azide and is not classified. What does its label need?",["A skull and crossbones symbol","Nothing extra","“Safety data sheet available on request”"],2,"The product isn't hazardous enough for symbols, but the azide has an EU workplace limit."],["The SDS has the wrong article number. What happens when the label draft is created automatically?",["The automation corrects the number","The wrong number is copied onto the draft","The number is left blank"],1,"Automation repeats what the SDS says, so the SDS has to be right first."],["A recipe change raises sodium azide from 0.02 % to 5 %. What comes first?",["Check whether the product is now classified","Keep the label, since the ingredients are the same","Only change the revision date"],0,"At a higher concentration the whole product can become hazardous and need a full hazard label."]];
+let S={rows:[],pick:[],cases:cases.map(()=>[]),quiz:[]};
+const msg=(ok,t)=>`<b>${ok?"Correct.":"Not quite."}</b> ${t}`;
+function draw(){
+ $("rows").innerHTML=rows.map((r,i)=>`<button data-k="rows" data-i="${i}" id="r${i}" class="${S.rows.includes(i)?(r[2]?"hit":"fine"):""}"><b>${r[0]}</b><span>${r[1]}</span></button>`).join("");
+ const n=S.rows.filter(i=>rows[i][2]).length,l=S.rows.at(-1);
+ $("f0").textContent=`${n} of 3 found. ${l==null?"":rows[l][3]}${n==3?" You have found all three: fix this sheet before it creates a label draft.":""}`;
+ $("pick").innerHTML=picks.map((p,i)=>`<button class="btn ${S.pick.includes(i)?(p[1]?"good":"bad"):""}" data-k="pick" data-i="${i}" id="p${i}">${p[0]}</button>`).join("");
+ const p=S.pick.at(-1);$("f1").className="fb"+(p!=null&&!picks[p][1]?" no":"");$("f1").innerHTML=p==null?"":msg(picks[p][1],picks[p][2]);
+ $("cases").innerHTML=cases.map((c,j)=>{const a=S.cases[j],x=a.at(-1);return `<div class="case"><div><h3>${c[0]}</h3><p>${c[1]}</p></div><div><div class="row">${R.map((t,i)=>`<button class="btn ${a.includes(i)?(i==c[2]?"good":"bad"):""}" data-k="cases" data-j="${j}" data-i="${i}" id="c${j}${i}" aria-label="${c[0]}: ${t}">${t}</button>`).join("")}</div><p class="fb ${x!=null&&x!=c[2]?"no":""}" aria-live="polite">${x==null?"":x==c[2]?msg(1,c[3]):msg(0,"Go through the three questions in order and try again.")}</p></div></div>`}).join("");
+ $("quiz").innerHTML=quiz.map((q,j)=>{const a=S.quiz[j],d=a!=null;return `<fieldset class="q"><legend>${q[0]}</legend>${q[1].map((t,i)=>`<button class="btn ${d?(i==q[2]?"good":i==a?"bad":""):""}" ${d?"disabled":""} data-k="quiz" data-j="${j}" data-i="${i}" id="q${j}${i}">${t}</button>`).join("")}<p class="fb ${d&&a!=q[2]?"no":""}" id="qf${j}" tabindex="-1">${d?msg(a==q[2],q[3]):""}</p></fieldset>`}).join("");
+ const done=quiz.filter((q,j)=>S.quiz[j]!=null).length,ok=quiz.filter((q,j)=>S.quiz[j]===q[2]).length;
+ $("res").textContent=done<5?`${done} of 5 answered`:`${ok} of 5 correct. ${ok>3?"You passed.":"You need four to pass. Review the three questions, then try again."}`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const{k,i,j}=b.dataset,id=b.id;
+ if(k=="quiz"){if(S.quiz[j]==null)S.quiz[j]=+i}else{const a=k=="cases"?S.cases[j]:S[k],n=a.indexOf(+i);if(n>=0)a.splice(n,1);a.push(+i)}
+ draw();$(k=="quiz"?"qf"+j:id)?.focus({preventScroll:true})});
+$("again").addEventListener("click",()=>{S={rows:[],pick:[],cases:cases.map(()=>[]),quiz:[]};draw();scrollTo(0,0)});
+draw();
+}</script></body></html>
